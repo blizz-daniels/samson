@@ -1,0 +1,705 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SACOETEC Admission Flyer</title>
+  <style>
+    :root {
+      --cream: #fff9ef;
+      --ink: #122029;
+      --accent: #d07a00;
+      --accent-deep: #a65f00;
+      --green: #2a6f3a;
+      --green-soft: #d9efdf;
+      --blue: #0f4c81;
+      --card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, #ffe7bd 0%, transparent 45%),
+        radial-gradient(circle at 90% 20%, #d8f1e0 0%, transparent 40%),
+        linear-gradient(160deg, #f4f8ff 0%, #fff9ef 100%);
+      padding: 18px;
+    }
+
+    .toolbar {
+      max-width: 920px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      background: linear-gradient(120deg, var(--blue), #1e6cad);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(15, 76, 129, 0.25);
+    }
+
+    .btn:hover {
+      filter: brightness(1.05);
+    }
+
+    .flyer {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(17, 39, 58, 0.2);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 14px;
+      padding: 28px;
+      background: linear-gradient(160deg, #0f4c81 0%, #174a29 100%);
+      color: #fff;
+      position: relative;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: "Arial Black", "Segoe UI", Tahoma, Arial, sans-serif;
+      font-size: 3rem;
+      line-height: 0.9;
+      letter-spacing: 1px;
+    }
+
+    .hero h2 {
+      margin: 8px 0 4px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      opacity: 0.95;
+    }
+
+    .hero-image {
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 210px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .affiliations {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .affiliations span {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .content {
+      padding: 24px 28px 26px;
+    }
+
+    .score-callout {
+      background: linear-gradient(120deg, #fff2db, #ffe4b8);
+      border: 1px solid #f6c77f;
+      border-radius: 14px;
+      padding: 14px;
+      font-weight: 800;
+      font-size: 1.07rem;
+      color: #7f4a00;
+      margin-bottom: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e6edf2;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: var(--blue);
+    }
+
+    .list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+
+    .list li {
+      padding-left: 22px;
+      position: relative;
+      line-height: 1.4;
+    }
+
+    .list li::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: absolute;
+      left: 0;
+      top: 0.35em;
+    }
+
+    .courses {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .course {
+      background: var(--green-soft);
+      color: #1d4d29;
+      border: 1px solid #b9dfc4;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.81rem;
+      font-weight: 700;
+    }
+
+    .mid-image {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .image-box {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #e4eaf0;
+      min-height: 180px;
+      position: relative;
+    }
+
+    .image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .image-tag {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .footer {
+      background: #10202a;
+      color: #ecf8ff;
+      padding: 20px 28px;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .footer h4 {
+      margin: 0 0 7px;
+      font-size: 1.06rem;
+    }
+
+    .footer p {
+      margin: 0;
+      line-height: 1.45;
+      font-size: 0.88rem;
+      opacity: 0.96;
+    }
+
+    .contacts {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .contacts strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: #ffd389;
+    }
+
+    .tiny {
+      margin-top: 8px;
+      font-size: 0.72rem;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 820px) {
+      body {
+        padding: 10px;
+      }
+
+      .hero,
+      .grid,
+      .mid-image,
+      .footer {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+
+      .content,
+      .hero,
+      .footer {
+        padding: 18px;
+      }
+
+      .toolbar {
+        margin-bottom: 10px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+
+      .toolbar {
+        display: none;
+      }
+
+      .flyer {
+        border-radius: 0;
+        box-shadow: none;
+        max-width: 100%;
+      }
+    }
+
+    .capture-mode * {
+      animation: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      filter: none !important;
+      backdrop-filter: none !important;
+    }
+
+    .capture-mode .flyer {
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      overflow: visible !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="btn" id="downloadBtn">Download as PDF</button>
+    <button class="btn" id="downloadImageBtn">Download as Image</button>
+  </div>
+
+  <main class="flyer" id="flyer">
+    <section class="hero">
+      <div>
+        <h1>Admission! Admission!! Admission!!!</h1>
+        <h2>SIKIRU ADETONA COLLEGE OF EDUCATION, SCIENCE AND TECHNOLOGY (SACOETEC)</h2>
+        <p>Affiliated to Olabisi Onabanjo University (OOU) and Tai Solarin University of Education (TASUED).</p>
+        <div class="affiliations">
+          <span>JAMB Cut-Off: 170+</span>
+          <span>4-Year Degree Route</span>
+          <span>NYSC Eligible</span>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="assets/campus.jpg" alt="Campus aerial view in Ogun State" />
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="score-callout">
+        Got 160 in JAMB? Your admission dream is still alive at SACOETEC.
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <h3>Why Choose SACOETEC?</h3>
+          <ul class="list">
+            <li>Accepts JAMB score of 160 and above.</li>
+            <li>Less competition and faster admission process.</li>
+            <li>Affordable fees with flexible payment options.</li>
+            <li>Peaceful learning environment in Omu-Ajose, Ogun State.</li>
+            <li>NCE and Degree pathways available.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Available Courses</h3>
+          <p style="margin:0; font-size:0.9rem; line-height:1.45;">Education/English, Education/Biology, Computer Science, Business Education, Political Science, Economics, and more degree programmes.</p>
+          <div class="courses">
+            <span class="course">Education / English</span>
+            <span class="course">Education / Biology</span>
+            <span class="course">Computer Science</span>
+            <span class="course">Business Education</span>
+            <span class="course">Political Science</span>
+            <span class="course">Economics</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="mid-image">
+        <div class="image-box">
+          <img src="assets/classroom.jpg" alt="Students learning in a Nigerian classroom" />
+          <span class="image-tag">Learning Environment</span>
+        </div>
+        <div class="image-box">
+          <img src="assets/graduation.jpg" alt="Graduates celebrating success" />
+          <span class="image-tag">Graduate Success</span>
+        </div>
+      </div>
+
+      <article class="card">
+        <h3>We Help You Process Everything</h3>
+        <ul class="list">
+          <li>Change of Institution to SACOETEC.</li>
+          <li>Post-UTME / Admission Screening.</li>
+          <li>Admission Letter Processing.</li>
+          <li>100% legit support: no scams, no fake promises.</li>
+        </ul>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <h4>Limited Slots: 2026/2027 Session</h4>
+        <p>Do not let your 160 waste. Start now and graduate with a recognized degree through SACOETEC's affiliation programmes.</p>
+        <p class="tiny">SACOETEC - Where 160 gives you a second chance at greatness.</p>
+      </div>
+      <div class="contacts">
+        <strong>Call / WhatsApp</strong>
+        <p>07033727695</p>
+        <p>0902 502 8336</p>
+        <p style="margin-top:6px;">DM for free admission consultation</p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const downloadBtn = document.getElementById("downloadBtn");
+    const downloadImageBtn = document.getElementById("downloadImageBtn");
+    const flyer = document.getElementById("flyer");
+    const PDF_FILE_NAME = "SACOETEC_Admission_Flyer_2026_2027.pdf";
+    const IMAGE_FILE_NAME = "SACOETEC_Admission_Flyer_2026_2027.png";
+
+    function setButtonsDisabled(state) {
+      downloadBtn.disabled = state;
+      downloadImageBtn.disabled = state;
+    }
+
+    function setCaptureMode(state) {
+      document.body.classList.toggle("capture-mode", state);
+    }
+
+    function safeFileName(name) {
+      return name.replace(/[<>:\"/\\|?*]+/g, "_");
+    }
+
+    function base64ToUint8Array(base64) {
+      const raw = atob(base64);
+      const out = new Uint8Array(raw.length);
+      for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+      return out;
+    }
+
+    function joinChunks(chunks) {
+      const total = chunks.reduce((sum, part) => sum + part.length, 0);
+      const merged = new Uint8Array(total);
+      let cursor = 0;
+      for (const part of chunks) {
+        merged.set(part, cursor);
+        cursor += part.length;
+      }
+      return merged;
+    }
+
+    function embedJpegInPdf(jpegBytes, widthPx, heightPx) {
+      const enc = new TextEncoder();
+      const pageW = 595.28;
+      const pageH = 841.89;
+      const scale = Math.min(pageW / widthPx, pageH / heightPx);
+      const drawW = widthPx * scale;
+      const drawH = heightPx * scale;
+      const x = (pageW - drawW) / 2;
+      const y = (pageH - drawH) / 2;
+      const content = `q\n${drawW.toFixed(2)} 0 0 ${drawH.toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)} cm\n/Im0 Do\nQ\n`;
+      const contentBytes = enc.encode(content);
+
+      const objects = {
+        1: "<< /Type /Catalog /Pages 2 0 R >>",
+        2: "<< /Type /Pages /Count 1 /Kids [3 0 R] >>",
+        3: `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`,
+        4: `<< /Type /XObject /Subtype /Image /Width ${widthPx} /Height ${heightPx} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>`,
+        5: `<< /Length ${contentBytes.length} >>`
+      };
+
+      const chunks = [];
+      const offsets = [0];
+      let byteLen = 0;
+
+      function pushText(text) {
+        const b = enc.encode(text);
+        chunks.push(b);
+        byteLen += b.length;
+      }
+
+      function pushBytes(bytes) {
+        chunks.push(bytes);
+        byteLen += bytes.length;
+      }
+
+      pushText("%PDF-1.3\n");
+
+      for (let i = 1; i <= 5; i++) {
+        offsets[i] = byteLen;
+        if (i === 4) {
+          pushText(`${i} 0 obj\n${objects[i]}\nstream\n`);
+          pushBytes(jpegBytes);
+          pushText("\nendstream\nendobj\n");
+        } else if (i === 5) {
+          pushText(`${i} 0 obj\n${objects[i]}\nstream\n`);
+          pushBytes(contentBytes);
+          pushText("endstream\nendobj\n");
+        } else {
+          pushText(`${i} 0 obj\n${objects[i]}\nendobj\n`);
+        }
+      }
+
+      const xrefOffset = byteLen;
+      pushText("xref\n0 6\n");
+      pushText("0000000000 65535 f \n");
+      for (let i = 1; i <= 5; i++) {
+        const off = String(offsets[i]).padStart(10, "0");
+        pushText(`${off} 00000 n \n`);
+      }
+      pushText("trailer\n<< /Size 6 /Root 1 0 R >>\n");
+      pushText(`startxref\n${xrefOffset}\n%%EOF`);
+
+      return new Blob([joinChunks(chunks)], { type: "application/pdf" });
+    }
+
+    function downloadBlob(blob, fileName) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = safeFileName(fileName);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function inlineNodeStyles(source, target) {
+      const computed = getComputedStyle(source);
+      for (const prop of computed) {
+        target.style.setProperty(
+          prop,
+          computed.getPropertyValue(prop),
+          computed.getPropertyPriority(prop)
+        );
+      }
+
+      target.style.setProperty("opacity", "1", "important");
+      target.style.setProperty("filter", "none", "important");
+      target.style.setProperty("transition", "none", "important");
+      target.style.setProperty("animation", "none", "important");
+      target.style.setProperty("backdrop-filter", "none", "important");
+
+      const sourceChildren = source.children;
+      const targetChildren = target.children;
+      for (let i = 0; i < sourceChildren.length; i++) {
+        inlineNodeStyles(sourceChildren[i], targetChildren[i]);
+      }
+    }
+
+    async function inlineImages(sourceRoot, targetRoot) {
+      const sourceImgs = sourceRoot.querySelectorAll("img");
+      const targetImgs = targetRoot.querySelectorAll("img");
+
+      for (let i = 0; i < sourceImgs.length; i++) {
+        const srcImg = sourceImgs[i];
+        const outImg = targetImgs[i];
+        try {
+          await srcImg.decode().catch(() => Promise.resolve());
+          const temp = document.createElement("canvas");
+          temp.width = srcImg.naturalWidth || srcImg.width;
+          temp.height = srcImg.naturalHeight || srcImg.height;
+          const ctx = temp.getContext("2d");
+          ctx.drawImage(srcImg, 0, 0);
+          outImg.src = temp.toDataURL("image/png");
+        } catch {
+          outImg.src = new URL(srcImg.getAttribute("src"), document.baseURI).href;
+        }
+      }
+    }
+
+    async function captureFlyerCanvas() {
+      const rect = flyer.getBoundingClientRect();
+      const width = Math.ceil(rect.width);
+      const height = Math.ceil(rect.height);
+
+      if (!width || !height) {
+        throw new Error("Flyer size is invalid.");
+      }
+
+      const clone = flyer.cloneNode(true);
+      clone.setAttribute("xmlns", "http://www.w3.org/1999/xhtml");
+      inlineNodeStyles(flyer, clone);
+      await inlineImages(flyer, clone);
+
+      const wrapper = document.createElement("div");
+      wrapper.setAttribute("xmlns", "http://www.w3.org/1999/xhtml");
+      wrapper.style.width = `${width}px`;
+      wrapper.style.height = `${height}px`;
+      wrapper.style.background = "#ffffff";
+      wrapper.appendChild(clone);
+
+      const serialized = new XMLSerializer().serializeToString(wrapper);
+      const svg = [
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`,
+        `<foreignObject width="100%" height="100%">`,
+        serialized,
+        "</foreignObject>",
+        "</svg>"
+      ].join("");
+
+      const svgBlob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+      const svgUrl = URL.createObjectURL(svgBlob);
+
+      try {
+        const img = new Image();
+        img.decoding = "sync";
+        const loadPromise = new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = reject;
+        });
+        img.src = svgUrl;
+        await loadPromise;
+
+        const canvas = document.createElement("canvas");
+        canvas.width = width * 2;
+        canvas.height = height * 2;
+        const ctx = canvas.getContext("2d");
+        ctx.scale(2, 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+        return canvas;
+      } finally {
+        URL.revokeObjectURL(svgUrl);
+      }
+    }
+
+    async function runCapture(taskText, action) {
+      const oldPdfText = downloadBtn.textContent;
+      const oldImageText = downloadImageBtn.textContent;
+      if (taskText === "pdf") {
+        downloadBtn.textContent = "Preparing PDF...";
+      } else {
+        downloadImageBtn.textContent = "Preparing Image...";
+      }
+      setButtonsDisabled(true);
+      setCaptureMode(true);
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+      try {
+        await action();
+      } finally {
+        setCaptureMode(false);
+        downloadBtn.textContent = oldPdfText;
+        downloadImageBtn.textContent = oldImageText;
+        setButtonsDisabled(false);
+      }
+    }
+
+    downloadBtn.addEventListener("click", async () => {
+      try {
+        await runCapture("pdf", async () => {
+          const canvas = await captureFlyerCanvas();
+          const jpegData = canvas.toDataURL("image/jpeg", 0.95).split(",")[1];
+          const jpegBytes = base64ToUint8Array(jpegData);
+          const pdfBlob = embedJpegInPdf(jpegBytes, canvas.width, canvas.height);
+          downloadBlob(pdfBlob, PDF_FILE_NAME);
+        });
+      } catch (error) {
+        alert("PDF generation failed. Open this file using a local server and try again.");
+        console.error(error);
+      }
+    });
+
+    downloadImageBtn.addEventListener("click", async () => {
+      try {
+        await runCapture("image", async () => {
+          const canvas = await captureFlyerCanvas();
+          const imageBlob = await new Promise((resolve) =>
+            canvas.toBlob(resolve, "image/png", 1)
+          );
+          if (!imageBlob) {
+            throw new Error("Image export failed.");
+          }
+          downloadBlob(imageBlob, IMAGE_FILE_NAME);
+        });
+      } catch (error) {
+        alert("Image download failed. Open this file using a local server and try again.");
+        console.error(error);
+      }
+    });
+  </script>
+</body>
+</html>
